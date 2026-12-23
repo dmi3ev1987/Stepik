@@ -11,8 +11,7 @@ with open('data.csv', encoding='utf-8') as file:
         domain = email.split('@')[-1]
         result[domain] = result.get(domain, 0) + 1
 
-
-with open('domain_usage.csv', 'wt',encoding='utf-8') as file:
+with open('domain_usage.csv', 'wt', encoding='utf-8') as file:
     collumns = ['domain', 'count']
     sorted_rows = sorted(result.items(), key=lambda x: (x[1], x[0]))
     writer = csv.writer(file)
